@@ -1,0 +1,57 @@
+# Python 文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# 虚拟环境
+venv/
+.env
+.venv/
+.env.local
+
+# 临时文件
+temp/
+*.tmp
+*.log
+
+# 数据库
+*.db
+*.sqlite
+
+# 编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# API 密钥（重要！）
+.env
+.env.*.local
+
+# 视频素材（大文件建议用 Git LFS）
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.flv
+
+# 音频文件
+*.wav
+*.mp3
+
+# 图片缓存
+*.thumb
+*.cache
+
+# Gradio 缓存
+gradio_cached/
+
+# FFmpeg 输出
+output/
