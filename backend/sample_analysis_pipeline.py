@@ -12,6 +12,11 @@ import argparse
 import json
 import os
 from typing import Any, Dict
+from api_config import (
+    DOUBAO_DEFAULT_API_KEY,
+    DOUBAO_DEFAULT_MODEL,
+    DOUBAO_VISION_DEFAULT_MODEL,
+)
 
 from audio_processor import (
     save_transcript,
@@ -29,8 +34,6 @@ from scene_detector import (
     scene_result_to_dict,
 )
 from structure_analyzer import (
-    DOUBAO_DEFAULT_API_KEY,
-    DOUBAO_DEFAULT_MODEL,
     analyze_structure_from_audio_result,
     save_structure,
     structure_to_dict,
@@ -54,6 +57,7 @@ def analyze_sample_video(
     openai_api_key: str | None = None,
     doubao_api_key: str = DOUBAO_DEFAULT_API_KEY,
     doubao_model: str = DOUBAO_DEFAULT_MODEL,
+    doubao_vision_model: str = DOUBAO_VISION_DEFAULT_MODEL,
 ) -> Dict[str, Any]:
     """
     完整解析单个样例视频，返回所有输出文件路径和核心结果。
@@ -100,6 +104,9 @@ def analyze_sample_video(
     scene_result = analyze_scene(
         video_path=video_path,
         audio_segments=audio_data.get("segments", []),
+        api_key=doubao_api_key,
+        text_model=doubao_model,
+        vision_model=doubao_vision_model,
     )
     save_scene_result(scene_result, scene_path)
     scene_data = scene_result_to_dict(scene_result)
@@ -158,6 +165,7 @@ def main():
     parser.add_argument("--openai-key", default=None, help="OpenAI API Key，仅 openai_api 方式需要")
     parser.add_argument("--doubao-key", default=DOUBAO_DEFAULT_API_KEY, help="豆包 API Key")
     parser.add_argument("--doubao-model", default=DOUBAO_DEFAULT_MODEL, help="豆包文本模型")
+    parser.add_argument("--doubao-vision-model", default=DOUBAO_VISION_DEFAULT_MODEL, help="豆包视觉模型")
 
     args = parser.parse_args()
 
@@ -170,6 +178,7 @@ def main():
         openai_api_key=args.openai_key,
         doubao_api_key=args.doubao_key,
         doubao_model=args.doubao_model,
+        doubao_vision_model=args.doubao_vision_model,
     )
 
 

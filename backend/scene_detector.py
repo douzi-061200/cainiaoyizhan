@@ -11,6 +11,12 @@ import re
 import base64
 from typing import List, Tuple, Optional, Dict, Any
 from dataclasses import dataclass, asdict
+from api_config import (
+    DOUBAO_API_URL,
+    DOUBAO_DEFAULT_API_KEY,
+    DOUBAO_DEFAULT_MODEL,
+    DOUBAO_VISION_DEFAULT_MODEL,
+)
 
 
 @dataclass
@@ -61,11 +67,6 @@ class SceneResult:
     advanced_style: AdvancedStyle
     cover_style: CoverStyle
     subtitle_list: List[Dict[str, Any]]
-
-
-DOUBAO_API_URL = "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
-DOUBAO_DEFAULT_API_KEY = "ark-4126af52-1fda-4c17-8561-8db89e066502-95563"
-DOUBAO_DEFAULT_MODEL = "Doubao-Seed-2.0-lite"
 
 
 def encode_image_to_base64(image_path: str) -> str:
@@ -132,7 +133,8 @@ def detect_shot_changes(video_path: str, threshold: float = 0.3) -> List[float]:
 
 
 def normalize_shots(shot_times: List[float], total_duration: float, target_min: int = 3, target_max: int = 5) -> List[ShotInfo]:
-    """规范化镜头列表，确保镜头数量在3~5个之间"""
+    """规范化镜头列表，尽量控制在3~5个之间，短视频不强行拆出过短镜头"""
+    min_shot_duration = 0.8
     all_times = [0.0] + shot_times + [total_duration]
     all_times = sorted(list(set(all_times)))
     
@@ -161,30 +163,31 @@ def normalize_shots(shot_times: List[float], total_duration: float, target_min: 
         shots.pop(min_idx)
     
     while len(shots) < target_min:
-        new_shots = []
-        for shot in shots:
-            if shot.duration > 5.0:
-                mid = shot.start_time + (shot.duration / 2)
-                new_shots.append(ShotInfo(
-                    shot_id=len(new_shots),
-                    start_time=shot.start_time,
-                    end_time=mid,
-                    duration=mid - shot.start_time
-                ))
-                new_shots.append(ShotInfo(
-                    shot_id=len(new_shots),
-                    start_time=mid,
-                    end_time=shot.end_time,
-                    duration=shot.end_time - mid
-                ))
-            else:
-                new_shots.append(ShotInfo(
-                    shot_id=len(new_shots),
-                    start_time=shot.start_time,
-                    end_time=shot.end_time,
-                    duration=shot.duration
-                ))
-        shots = new_shots
+        if not shots:
+            break
+
+        longest_idx = max(range(len(shots)), key=lambda i: shots[i].duration)
+        longest_shot = shots[longest_idx]
+
+        if longest_shot.duration < min_shot_duration * 2:
+            break
+
+        mid = longest_shot.start_time + (longest_shot.duration / 2)
+        split_shots = [
+            ShotInfo(
+                shot_id=longest_idx,
+                start_time=longest_shot.start_time,
+                end_time=mid,
+                duration=mid - longest_shot.start_time
+            ),
+            ShotInfo(
+                shot_id=longest_idx + 1,
+                start_time=mid,
+                end_time=longest_shot.end_time,
+                duration=longest_shot.end_time - mid
+            )
+        ]
+        shots = shots[:longest_idx] + split_shots + shots[longest_idx + 1:]
     
     for i, shot in enumerate(shots):
         shot.shot_id = i
@@ -385,7 +388,7 @@ def call_doubao_for_style_analysis(
 def analyze_cover_style(
     cover_path: str,
     api_key: str = DOUBAO_DEFAULT_API_KEY,
-    model: str = DOUBAO_DEFAULT_MODEL
+    model: str = DOUBAO_VISION_DEFAULT_MODEL
 ) -> CoverStyle:
     """封面图片风格分析模块"""
     import httpx
@@ -420,7 +423,7 @@ def analyze_cover_style(
     }
     
     payload = {
-        "model": "Doubao-Seed-2.0-vision",
+        "model": model,
         "messages": [
             {
                 "role": "user",
@@ -474,7 +477,7 @@ def analyze_shot_contents(
     subtitle_list: List[Dict],
     shots: List[ShotInfo],
     api_key: str = DOUBAO_DEFAULT_API_KEY,
-    model: str = DOUBAO_DEFAULT_MODEL
+    model: str = DOUBAO_VISION_DEFAULT_MODEL
 ) -> List[Dict[str, Any]]:
     """镜头内容描述模块：识别近景远景、产品、人物等画面内容"""
     import httpx
@@ -520,7 +523,7 @@ def analyze_shot_contents(
         }
         
         payload = {
-            "model": "Doubao-Seed-2.0-vision",
+            "model": model,
             "messages": [
                 {
                     "role": "user",
@@ -571,7 +574,13 @@ def analyze_shot_contents(
     return results
 
 
-def analyze_scene(video_path: str, audio_segments: Optional[List[Dict]] = None) -> SceneResult:
+def analyze_scene(
+    video_path: str,
+    audio_segments: Optional[List[Dict]] = None,
+    api_key: str = DOUBAO_DEFAULT_API_KEY,
+    text_model: str = DOUBAO_DEFAULT_MODEL,
+    vision_model: str = DOUBAO_VISION_DEFAULT_MODEL
+) -> SceneResult:
     """完整视觉分析主函数，包含深度风格分析 + 新增封面风格 + 镜头内容描述"""
     print(f"正在分析视频: {os.path.basename(video_path)}")
     
@@ -595,7 +604,13 @@ def analyze_scene(video_path: str, audio_segments: Optional[List[Dict]] = None) 
     
     # LLM深度风格分析
     print("  → LLM深度分析视频情绪风格...")
-    llm_style = call_doubao_for_style_analysis(rule_style, shots, audio_segments or [])
+    llm_style = call_doubao_for_style_analysis(
+        rule_style,
+        shots,
+        audio_segments or [],
+        api_key=api_key,
+        model=text_model
+    )
     
     # 把LLM分析的镜头情绪影响回填到ShotInfo
     for emotion_item in llm_style.get("shot_emotion_impacts", []):
@@ -605,7 +620,7 @@ def analyze_scene(video_path: str, audio_segments: Optional[List[Dict]] = None) 
     
     # 新增：封面风格分析
     print("  → 封面风格分析模块...")
-    cover_style = analyze_cover_style(cover_path)
+    cover_style = analyze_cover_style(cover_path, api_key=api_key, model=vision_model)
     
     # 新增：提取镜头关键帧
     print("  → 提取镜头关键帧...")
@@ -613,7 +628,13 @@ def analyze_scene(video_path: str, audio_segments: Optional[List[Dict]] = None) 
     
     # 新增：镜头内容描述模块
     print("  → 镜头内容描述模块...")
-    shot_contents = analyze_shot_contents(keyframe_paths, audio_segments or [], shots)
+    shot_contents = analyze_shot_contents(
+        keyframe_paths,
+        audio_segments or [],
+        shots,
+        api_key=api_key,
+        model=vision_model
+    )
     
     # 回填镜头内容信息
     for content_item in shot_contents:
@@ -707,7 +728,10 @@ def find_video_files(directory: str) -> List[str]:
 def analyze_scene_batch(
     input_dir: str,
     output_dir: str,
-    transcripts_dir: Optional[str] = None
+    transcripts_dir: Optional[str] = None,
+    api_key: str = DOUBAO_DEFAULT_API_KEY,
+    text_model: str = DOUBAO_DEFAULT_MODEL,
+    vision_model: str = DOUBAO_VISION_DEFAULT_MODEL
 ) -> dict:
     """批量处理目录中所有视频文件"""
     os.makedirs(output_dir, exist_ok=True)
@@ -739,7 +763,13 @@ def analyze_scene_batch(
                         audio_data = json.load(f)
                         audio_segments = audio_data.get("segments", [])
             
-            result = analyze_scene(video_path, audio_segments)
+            result = analyze_scene(
+                video_path,
+                audio_segments,
+                api_key=api_key,
+                text_model=text_model,
+                vision_model=vision_model
+            )
             save_scene_result(result, output_json)
             
             print(f"✅ 完成: {video_name}")
@@ -789,6 +819,9 @@ if __name__ == "__main__":
     parser.add_argument("--transcripts-dir", default=None, help="audio_processor批量输出的transcripts目录，自动关联字幕对齐")
     parser.add_argument("--output", default="scene.json", help="单文件模式下的输出JSON路径")
     parser.add_argument("--audio-json", default=None, help="audio_processor的输出JSON，用于字幕对齐")
+    parser.add_argument("--api-key", default=DOUBAO_DEFAULT_API_KEY, help="豆包 API Key")
+    parser.add_argument("--text-model", default=DOUBAO_DEFAULT_MODEL, help="豆包文本模型")
+    parser.add_argument("--vision-model", default=DOUBAO_VISION_DEFAULT_MODEL, help="豆包视觉模型")
     
     args = parser.parse_args()
     
@@ -797,7 +830,10 @@ if __name__ == "__main__":
         analyze_scene_batch(
             input_dir=args.input,
             output_dir=args.output_dir,
-            transcripts_dir=args.transcripts_dir
+            transcripts_dir=args.transcripts_dir,
+            api_key=args.api_key,
+            text_model=args.text_model,
+            vision_model=args.vision_model
         )
     else:
         print(f"单文件处理模式，视频路径: {args.input}")
@@ -808,7 +844,13 @@ if __name__ == "__main__":
                 audio_data = json.load(f)
                 audio_segments = audio_data.get("segments", [])
         
-        result = analyze_scene(args.input, audio_segments)
+        result = analyze_scene(
+            args.input,
+            audio_segments,
+            api_key=args.api_key,
+            text_model=args.text_model,
+            vision_model=args.vision_model
+        )
         
         print("\n" + "=" * 70)
         print("🎬 深度视觉分析结果:")
