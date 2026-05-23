@@ -7,6 +7,7 @@ import json
 import httpx
 from typing import Optional, Dict, List
 from dataclasses import dataclass
+from api_config import DOUBAO_API_URL, DOUBAO_DEFAULT_API_KEY, DOUBAO_DEFAULT_MODEL
 
 
 @dataclass
@@ -30,17 +31,12 @@ class StructureResult:
     hook_duration_ratio: float = 0.0  # Hook 占比
     selling_point_duration_ratio: float = 0.0  # 卖点占比
     cta_duration_ratio: float = 0.0  # CTA 占比
-    raw_response: str  # 原始 LLM 响应
+    raw_response: str = ""  # 原始 LLM 响应
 
 
 # ============================================================
 # 豆包 API 调用
 # ============================================================
-
-# 豆包 API 配置
-DOUBAO_API_URL = "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
-DOUBAO_DEFAULT_API_KEY = "ark-4126af52-1fda-4c17-8561-8db89e066502-95563"
-DOUBAO_DEFAULT_MODEL = "Doubao-Seed-2.0-lite"
 
 # 提示词模板
 STRUCTURE_PROMPT = """你是一个拥有10年经验的爆款短视频运营专家。请深度分析以下带货视频的口播文案，不仅拆解为三段结构，还要提取每一段的爆款策略特征，为后续结构迁移做准备。
@@ -73,33 +69,37 @@ CTA 可选类型：
 
 请以严格的 JSON 格式输出，格式如下：
 ```json
-{
-  "hook": {
+{{
+  "hook": {{
     "text": "钩子部分的文字内容",
     "style": "提问式",
-    "description": "通过提问的方式直接戳中用户痛点，快速抓住注意力"
-  },
-  "selling_point": {
+    "description": "通过提问的方式直接戳中用户痛点，快速抓住注意力",
+    "segment_indices": [0, 1, 2, 3, 4]
+  }},
+  "selling_point": {{
     "text": "卖点部分的文字内容",
     "style": "效果展示",
-    "description": "重点展示产品使用后的效果，用真实场景打动用户"
-  },
-  "cta": {
+    "description": "重点展示产品使用后的效果，用真实场景打动用户",
+    "segment_indices": [5, 6, 7, 8, 9]
+  }},
+  "cta": {{
     "text": "行动号召部分的文字内容",
     "style": "限时抢购",
-    "description": "强调库存有限、限时优惠，制造紧迫感促使用户立刻下单"
-  }
-}
+    "description": "强调库存有限、限时优惠，制造紧迫感促使用户立刻下单",
+    "segment_indices": [90, 91]
+  }}
+}}
 ```
 
 注意：
 - style 字段必须从上面的「爆款类型标签库」里选，不能自己瞎编
 - 保持原文的核心信息，不要过度改写
 - description 要写清楚这一段的爆款策略逻辑，方便后续迁移
+- segment_indices 是一个数组，填写该段内容对应的下方字幕片段的索引编号（从0开始数）
 
-以下是待分析的文案：
+以下是带索引的完整字幕片段列表：
 ---
-{transcript}
+{transcript_with_indices}
 ---
 
 请直接输出 JSON，不要有其他内容。"""
@@ -177,16 +177,16 @@ def parse_structure_response(response: str) -> Dict:
     try:
         data = json.loads(response)
         return {
-            "hook": data.get("hook", {"text": "", "style": "", "description": ""}),
-            "selling_point": data.get("selling_point", {"text": "", "style": "", "description": ""}),
-            "cta": data.get("cta", {"text": "", "style": "", "description": ""})
+            "hook": data.get("hook", {"text": "", "style": "", "description": "", "segment_indices": []}),
+            "selling_point": data.get("selling_point", {"text": "", "style": "", "description": "", "segment_indices": []}),
+            "cta": data.get("cta", {"text": "", "style": "", "description": "", "segment_indices": []})
         }
     except json.JSONDecodeError:
         # 如果解析失败，返回空结构
         return {
-            "hook": {"text": "", "style": "", "description": ""},
-            "selling_point": {"text": "", "style": "", "description": ""},
-            "cta": {"text": "", "style": "", "description": ""}
+            "hook": {"text": "", "style": "", "description": "", "segment_indices": []},
+            "selling_point": {"text": "", "style": "", "description": "", "segment_indices": []},
+            "cta": {"text": "", "style": "", "description": "", "segment_indices": []}
         }
 
 
@@ -208,11 +208,16 @@ def analyze_structure_from_audio_result(
         StructureResult 对象（爆款视频DNA，已自动完成时间戳对齐）
     """
     # 从 audio_result 里自动提取全文和分段
-    transcript = audio_result.get("full_text", "")
     segments = audio_result.get("segments", [])
     
+    # 构建带索引的字幕列表
+    transcript_with_indices_lines = []
+    for idx, seg in enumerate(segments):
+        transcript_with_indices_lines.append(f"[{idx}] {seg.get('text', '')}")
+    transcript_with_indices = "\n".join(transcript_with_indices_lines)
+    
     # 构建提示词
-    prompt = STRUCTURE_PROMPT.format(transcript=transcript)
+    prompt = STRUCTURE_PROMPT.format(transcript_with_indices=transcript_with_indices)
     
     # 调用 API
     print("正在调用豆包 API 深度分析爆款视频DNA...")
@@ -220,6 +225,11 @@ def analyze_structure_from_audio_result(
     
     # 解析响应
     structure = parse_structure_response(response)
+    
+    # 提取三个部分的片段索引列表
+    hook_indices = structure["hook"].get("segment_indices", [])
+    selling_point_indices = structure["selling_point"].get("segment_indices", [])
+    cta_indices = structure["cta"].get("segment_indices", [])
     
     # 构建基础结果
     result = StructureResult(
@@ -244,10 +254,16 @@ def analyze_structure_from_audio_result(
         raw_response=response
     )
     
-    # 如果有 segments，自动完成时间戳对齐和节奏占比计算
+    # 如果有 segments，通过索引直接完成时间戳对齐和节奏占比计算
     if segments:
-        print("正在自动完成时间戳对齐...")
-        result = align_structure_with_timestamps(result, segments)
+        print("正在通过片段索引精准完成时间戳对齐...")
+        result = align_structure_with_timestamps(
+            result, 
+            segments, 
+            hook_indices, 
+            selling_point_indices, 
+            cta_indices
+        )
     
     return result
 
@@ -308,61 +324,51 @@ def analyze_structure(
 
 def align_structure_with_timestamps(
     structure: StructureResult,
-    transcript_segments: List[Dict]
+    transcript_segments: List[Dict],
+    hook_segment_indices: List[int],
+    selling_point_segment_indices: List[int],
+    cta_segment_indices: List[int]
 ) -> StructureResult:
     """
-    将结构片段与语音时间戳对齐，并计算时长占比（爆款节奏特征）
+    通过片段索引直接对齐时间戳，100%精准定位，完全跳过文本匹配
     
     Args:
         structure: 结构识别结果
         transcript_segments: Whisper 输出的语音片段列表，每个片段包含 start, end, text
+        hook_segment_indices: Hook 部分对应的片段索引列表
+        selling_point_segment_indices: 卖点部分对应的片段索引列表
+        cta_segment_indices: CTA 部分对应的片段索引列表
     
     Returns:
         更新了时间戳和节奏特征的 StructureResult
     """
-    def find_time_range(target_text: str, segments: List[Dict]) -> tuple:
-        """在语音片段中找到目标文字对应的时间范围"""
-        target_text = target_text.lower().strip()
-        if not target_text:
+    def get_time_range_from_indices(indices: List[int], segments: List[Dict]) -> tuple:
+        """从片段索引列表中获取对应的时间范围"""
+        if not indices or not segments:
             return 0.0, 0.0
         
-        # 构建完整文本并记录位置
-        full_text = ""
-        char_to_segment = []  # 每个字符对应的片段索引
-        
-        for i, seg in enumerate(segments):
-            text = seg["text"].lower()
-            for _ in text:
-                char_to_segment.append(i)
-            full_text += text
-        
-        # 查找目标文本的位置
-        start_idx = full_text.find(target_text[:20] if len(target_text) > 20 else target_text)
-        if start_idx == -1:
-            # 如果找不到，尝试模糊匹配
+        # 过滤掉无效索引
+        valid_indices = [i for i in indices if 0 <= i < len(segments)]
+        if not valid_indices:
             return 0.0, 0.0
         
-        end_idx = start_idx + len(target_text)
-        
-        # 获取对应的片段
-        start_seg_idx = char_to_segment[start_idx] if start_idx < len(char_to_segment) else 0
-        end_seg_idx = char_to_segment[min(end_idx, len(char_to_segment) - 1)]
-        
-        # 获取时间
-        start_time = segments[start_seg_idx]["start"]
-        end_time = segments[end_seg_idx]["end"]
+        # 取最小索引的开始时间，最大索引的结束时间
+        min_idx = min(valid_indices)
+        max_idx = max(valid_indices)
+        start_time = segments[min_idx]["start"]
+        end_time = segments[max_idx]["end"]
         
         return start_time, end_time
     
-    # 更新时间戳
-    structure.hook.start_time, structure.hook.end_time = find_time_range(
-        structure.hook.text, transcript_segments
+    # 通过索引直接获取时间戳
+    structure.hook.start_time, structure.hook.end_time = get_time_range_from_indices(
+        hook_segment_indices, transcript_segments
     )
-    structure.selling_point.start_time, structure.selling_point.end_time = find_time_range(
-        structure.selling_point.text, transcript_segments
+    structure.selling_point.start_time, structure.selling_point.end_time = get_time_range_from_indices(
+        selling_point_segment_indices, transcript_segments
     )
-    structure.cta.start_time, structure.cta.end_time = find_time_range(
-        structure.cta.text, transcript_segments
+    structure.cta.start_time, structure.cta.end_time = get_time_range_from_indices(
+        cta_segment_indices, transcript_segments
     )
     
     # 计算总时长和各段占比（爆款节奏特征）
