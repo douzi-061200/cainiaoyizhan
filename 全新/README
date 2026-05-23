@@ -1,1 +1,12 @@
-
+api config是集成的api key
+audio_processor音频提取
+strucutre_analyzer 结构分析，接受音频提取的文本，输出分析结果
+scene_detector 视觉分析，需要处理
+dna_fusion 整合数据+细粒度链接
+sample_analysis_pipeline 完整pipeline
+run_test_sample 样例拆解测试直接跑这个
+以上是样例拆解部分
+material_analyzer 用户上传的素材分析
+script_generator 脚本生成器
+generate_script_from_dna 脚本生成完整pipeline，我不记得有没有用了
+one_click_run 脚本生成的实现，脚本生成测试直接跑这个
