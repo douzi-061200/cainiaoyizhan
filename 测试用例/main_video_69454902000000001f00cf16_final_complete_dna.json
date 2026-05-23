@@ -1,0 +1,1166 @@
+{
+  "total_duration": 149.4,
+  "width": 720,
+  "height": 1280,
+  "fps": 30.0,
+  "basic_video_style": "抖音竖屏带货",
+  "advanced_style": {
+    "shot_change_speed": "较慢",
+    "overall_rhythm": "慢节奏沉稳",
+    "subtitle_density": "字幕适中",
+    "overall_mood_style": "性价比风",
+    "style_description": "该慢节奏种草视频走平实接地气的分享路线，主播以日常唠嗑的语气逐一拆解多款阿迪服饰鞋包的上身效果、做工细节与平台专属优惠，主打面向学生党、打工人传递花小钱买正品大牌的高性价比核心卖点，风格沉稳不浮夸。"
+  },
+  "cover_style": {
+    "main_color_tone": "明亮色调",
+    "visual_style": "电商带货风",
+    "composition": "居中构图",
+    "has_text_overlay": true,
+    "cover_description": "典型的电商带货视频封面"
+  },
+  "hook_duration_ratio": 0.06,
+  "selling_point_duration_ratio": 0.91,
+  "cta_duration_ratio": 0.02,
+  "shots": [
+    {
+      "shot_id": 0,
+      "start_time": 0.0,
+      "end_time": 8.966667,
+      "duration": 8.966667,
+      "emotion_impact": "吸引注意力",
+      "content_description": "画面展示产品相关内容",
+      "shot_type": "中景",
+      "has_product": true,
+      "has_person": false,
+      "related_subtitle_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "shot_id": 1,
+      "start_time": 8.966667,
+      "end_time": 26.5,
+      "duration": 17.533333,
+      "emotion_impact": "展示效果",
+      "content_description": "画面展示产品相关内容",
+      "shot_type": "中景",
+      "has_product": true,
+      "has_person": false,
+      "related_subtitle_ids": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "shot_id": 2,
+      "start_time": 26.5,
+      "end_time": 62.066667,
+      "duration": 35.566667,
+      "emotion_impact": "建立信任",
+      "content_description": "画面展示产品相关内容",
+      "shot_type": "中景",
+      "has_product": true,
+      "has_person": false,
+      "related_subtitle_ids": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "shot_id": 3,
+      "start_time": 62.066667,
+      "end_time": 89.766667,
+      "duration": 27.699999999999996,
+      "emotion_impact": "建立信任",
+      "content_description": "画面展示产品相关内容",
+      "shot_type": "中景",
+      "has_product": true,
+      "has_person": false,
+      "related_subtitle_ids": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ]
+    },
+    {
+      "shot_id": 4,
+      "start_time": 89.766667,
+      "end_time": 149.4,
+      "duration": 59.63333300000001,
+      "emotion_impact": "促单转化",
+      "content_description": "画面展示产品相关内容",
+      "shot_type": "中景",
+      "has_product": true,
+      "has_person": false,
+      "related_subtitle_ids": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92
+      ]
+    }
+  ],
+  "subtitles": [
+    {
+      "subtitle_id": 0,
+      "text": "穿下军 集好",
+      "start_time": 0.0,
+      "end_time": 1.08,
+      "related_shot_ids": [
+        0
+      ]
+    },
+    {
+      "subtitle_id": 1,
+      "text": "今天就是花小钱 跑大牌这谁呢",
+      "start_time": 1.08,
+      "end_time": 3.36,
+      "related_shot_ids": [
+        0
+      ]
+    },
+    {
+      "subtitle_id": 2,
+      "text": "国外",
+      "start_time": 3.36,
+      "end_time": 4.0,
+      "related_shot_ids": [
+        0
+      ]
+    },
+    {
+      "subtitle_id": 3,
+      "text": "就是一集回品会阿迪挖到了宝的穿大分享",
+      "start_time": 4.0,
+      "end_time": 6.96,
+      "related_shot_ids": [
+        0
+      ]
+    },
+    {
+      "subtitle_id": 4,
+      "text": "购款是直接对购送",
+      "start_time": 6.96,
+      "end_time": 8.4,
+      "related_shot_ids": [
+        0
+      ]
+    },
+    {
+      "subtitle_id": 5,
+      "text": "大部分就是一两百元就能拿下的",
+      "start_time": 8.4,
+      "end_time": 10.120000000000001,
+      "related_shot_ids": [
+        0,
+        1
+      ]
+    },
+    {
+      "subtitle_id": 6,
+      "text": "习生党或者说是打工人",
+      "start_time": 10.120000000000001,
+      "end_time": 11.84,
+      "related_shot_ids": [
+        1
+      ]
+    },
+    {
+      "subtitle_id": 7,
+      "text": "都是可以直接电充",
+      "start_time": 11.84,
+      "end_time": 13.120000000000001,
+      "related_shot_ids": [
+        1
+      ]
+    },
+    {
+      "subtitle_id": 8,
+      "text": "可以 赶紧马上追一接",
+      "start_time": 13.120000000000001,
+      "end_time": 14.52,
+      "related_shot_ids": [
+        1
+      ]
+    },
+    {
+      "subtitle_id": 9,
+      "text": "先来我身上这件不管是做内搭",
+      "start_time": 14.52,
+      "end_time": 16.52,
+      "related_shot_ids": [
+        1
+      ]
+    },
+    {
+      "subtitle_id": 10,
+      "text": "还是外穿都很含的一个常做体",
+      "start_time": 16.52,
+      "end_time": 18.88,
+      "related_shot_ids": [
+        1
+      ]
+    },
+    {
+      "subtitle_id": 11,
+      "text": "还有这个两侧的丝带都可以记住胡连结",
+      "start_time": 18.88,
+      "end_time": 21.36,
+      "related_shot_ids": [
+        1
+      ]
+    },
+    {
+      "subtitle_id": 12,
+      "text": "还有这个修口都做了一个这样的鎖变的车接",
+      "start_time": 21.36,
+      "end_time": 23.96,
+      "related_shot_ids": [
+        1
+      ]
+    },
+    {
+      "subtitle_id": 13,
+      "text": "你先两天把他穿在里浓",
+      "start_time": 23.96,
+      "end_time": 25.240000000000002,
+      "related_shot_ids": [
+        1
+      ]
+    },
+    {
+      "subtitle_id": 14,
+      "text": "这里面到室内外套就这么一托就好多人喜欢",
+      "start_time": 25.240000000000002,
+      "end_time": 28.16,
+      "related_shot_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "subtitle_id": 15,
+      "text": "别的地方就是一直卖400多",
+      "start_time": 28.16,
+      "end_time": 29.68,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 16,
+      "text": "一分不少",
+      "start_time": 29.68,
+      "end_time": 30.28,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 17,
+      "text": "但是在卫品会呢",
+      "start_time": 30.28,
+      "end_time": 31.52,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 18,
+      "text": "一玩一次人穿只有二次看",
+      "start_time": 31.52,
+      "end_time": 33.08,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 19,
+      "text": "两个是直接腰转移的打动波",
+      "start_time": 33.08,
+      "end_time": 35.4,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 20,
+      "text": "还有这件宗死的真正两颗",
+      "start_time": 35.4,
+      "end_time": 37.0,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 21,
+      "text": "上一身是偏修身款的",
+      "start_time": 37.0,
+      "end_time": 38.480000000000004,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 22,
+      "text": "加上它是这种高利的",
+      "start_time": 38.480000000000004,
+      "end_time": 39.68,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 23,
+      "text": "配上真正贸一号就是腰转发的感觉",
+      "start_time": 39.68,
+      "end_time": 41.92,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 24,
+      "text": "就是一件在卫品会上可以省下三百元的美丽外套",
+      "start_time": 41.92,
+      "end_time": 45.0,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 25,
+      "text": "而且还并用错单就可以没美拿下",
+      "start_time": 45.0,
+      "end_time": 46.879999999999995,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 26,
+      "text": "想要的话就可以稍微配会上",
+      "start_time": 46.879999999999995,
+      "end_time": 48.36,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 27,
+      "text": "所以张有采别可以盖的动作",
+      "start_time": 48.36,
+      "end_time": 49.96,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 28,
+      "text": "但是我看有一件事嘛",
+      "start_time": 49.96,
+      "end_time": 51.04,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 29,
+      "text": "就是已经断货了",
+      "start_time": 51.04,
+      "end_time": 52.16,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 30,
+      "text": "这日子科就是平手送的时候",
+      "start_time": 52.16,
+      "end_time": 54.24,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 31,
+      "text": "既然是在北方肯定手标语文服了",
+      "start_time": 54.24,
+      "end_time": 56.28,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 32,
+      "text": "这个的话它就是短款的虽小",
+      "start_time": 56.28,
+      "end_time": 58.440000000000005,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 33,
+      "text": "但是很精幻",
+      "start_time": 58.440000000000005,
+      "end_time": 59.480000000000004,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 34,
+      "text": "而且版型很称我们小个子",
+      "start_time": 59.480000000000004,
+      "end_time": 61.08,
+      "related_shot_ids": [
+        2
+      ]
+    },
+    {
+      "subtitle_id": 35,
+      "text": "和中色系搭配下来就是又日常又好看",
+      "start_time": 61.08,
+      "end_time": 63.440000000000005,
+      "related_shot_ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "subtitle_id": 36,
+      "text": "光号是将近900的一个价格",
+      "start_time": 63.440000000000005,
+      "end_time": 65.24000000000001,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 37,
+      "text": "卫品会直接省两三百元",
+      "start_time": 65.24000000000001,
+      "end_time": 66.8,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 38,
+      "text": "省下钱呢",
+      "start_time": 66.8,
+      "end_time": 67.52000000000001,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 39,
+      "text": "就是直接可以拿下第一件长袖机",
+      "start_time": 67.52000000000001,
+      "end_time": 69.88,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 40,
+      "text": "那么说到中色系的前面搭配到了",
+      "start_time": 69.88,
+      "end_time": 71.72,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 41,
+      "text": "这个中色的鞋子它好穿的度得了",
+      "start_time": 71.72,
+      "end_time": 73.44,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 42,
+      "text": "是一角冬的这种设计",
+      "start_time": 73.44,
+      "end_time": 75.2,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 43,
+      "text": "出门特别方便",
+      "start_time": 75.2,
+      "end_time": 76.28,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 44,
+      "text": "它心里是这种加入的彩值",
+      "start_time": 76.28,
+      "end_time": 77.8,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 45,
+      "text": "又溫暖又舒服",
+      "start_time": 77.8,
+      "end_time": 79.0,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 46,
+      "text": "还有我们小个子非常爱的",
+      "start_time": 79.0,
+      "end_time": 80.6,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 47,
+      "text": "增高的效果",
+      "start_time": 80.6,
+      "end_time": 81.48,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 48,
+      "text": "这款的依旧是比光号便宜了一半",
+      "start_time": 81.48,
+      "end_time": 84.04,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 49,
+      "text": "这样的便宜要不说是",
+      "start_time": 84.04,
+      "end_time": 85.08,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 50,
+      "text": "看能有官方的品牌授权",
+      "start_time": 85.08,
+      "end_time": 86.52000000000001,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 51,
+      "text": "还有这个调盘啥都在",
+      "start_time": 86.52000000000001,
+      "end_time": 88.2,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 52,
+      "text": "我都以为要买到价格了",
+      "start_time": 88.2,
+      "end_time": 89.68,
+      "related_shot_ids": [
+        3
+      ]
+    },
+    {
+      "subtitle_id": 53,
+      "text": "所以说呢",
+      "start_time": 89.68,
+      "end_time": 90.2,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 54,
+      "text": "还是在大品牌上面买东西会比较方急",
+      "start_time": 90.2,
+      "end_time": 92.96000000000001,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 55,
+      "text": "下面的是这双",
+      "start_time": 92.96000000000001,
+      "end_time": 93.96000000000001,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 56,
+      "text": "奉款的鞋简直了",
+      "start_time": 93.96000000000001,
+      "end_time": 95.4,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 57,
+      "text": "光号断华卫品会直接是三百多",
+      "start_time": 95.4,
+      "end_time": 97.52000000000001,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 58,
+      "text": "可以盖的监督同个",
+      "start_time": 97.52000000000001,
+      "end_time": 98.64,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 59,
+      "text": "还是线会养发",
+      "start_time": 98.64,
+      "end_time": 99.72,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 60,
+      "text": "摆搭已经是它不止一体的优点了",
+      "start_time": 99.72,
+      "end_time": 101.72,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 61,
+      "text": "它是这种没有鞋带的设计",
+      "start_time": 101.72,
+      "end_time": 103.04,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 62,
+      "text": "上角就会很有型",
+      "start_time": 103.04,
+      "end_time": 104.24000000000001,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 63,
+      "text": "但是呢",
+      "start_time": 104.24000000000001,
+      "end_time": 104.76,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 64,
+      "text": "没有鞋带的设计",
+      "start_time": 104.76,
+      "end_time": 105.84,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 65,
+      "text": "以为这会更加适合角色的朋友们",
+      "start_time": 105.84,
+      "end_time": 108.28,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 66,
+      "text": "可以先摆回去试一试",
+      "start_time": 108.28,
+      "end_time": 109.72,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 67,
+      "text": "然后不适合还能",
+      "start_time": 109.72,
+      "end_time": 111.08,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 68,
+      "text": "适合密密细细细的把握",
+      "start_time": 111.08,
+      "end_time": 112.56,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 69,
+      "text": "前面搭配的这个粥子的包包",
+      "start_time": 112.56,
+      "end_time": 114.12,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 70,
+      "text": "有多摆的",
+      "start_time": 114.12,
+      "end_time": 114.80000000000001,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 71,
+      "text": "肯定不用我得刷了吧",
+      "start_time": 114.80000000000001,
+      "end_time": 115.80000000000001,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 72,
+      "text": "这个容量是够女孩子的出门放机",
+      "start_time": 115.80000000000001,
+      "end_time": 118.2,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 73,
+      "text": "约会玩一整天装的东西的",
+      "start_time": 118.2,
+      "end_time": 120.04,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 74,
+      "text": "而且呢",
+      "start_time": 120.04,
+      "end_time": 120.4,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 75,
+      "text": "它还是200多价格的",
+      "start_time": 120.4,
+      "end_time": 121.56,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 76,
+      "text": "就很适合给朋友来的小提议系上了",
+      "start_time": 121.56,
+      "end_time": 123.64,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 77,
+      "text": "最后呢",
+      "start_time": 123.64,
+      "end_time": 124.16,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 78,
+      "text": "就是我头上这顶帽",
+      "start_time": 124.16,
+      "end_time": 125.60000000000001,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 79,
+      "text": "但是这种经典的三条杠立体似秀",
+      "start_time": 125.60000000000001,
+      "end_time": 128.24,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 80,
+      "text": "就是已经成为一时毛的标志了",
+      "start_time": 128.24,
+      "end_time": 130.44,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 81,
+      "text": "带上它的感觉瞬间就不一样",
+      "start_time": 130.44,
+      "end_time": 132.32,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 82,
+      "text": "而且它是100多价格",
+      "start_time": 132.32,
+      "end_time": 133.72,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 83,
+      "text": "就很适合靠了",
+      "start_time": 133.72,
+      "end_time": 134.92,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 84,
+      "text": "一下平常辛苦的自己",
+      "start_time": 134.92,
+      "end_time": 136.6,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 85,
+      "text": "你为什么很肉臭",
+      "start_time": 136.6,
+      "end_time": 137.84,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 86,
+      "text": "维亭会真的是叶桃叶有",
+      "start_time": 137.84,
+      "end_time": 140.48,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 87,
+      "text": "OK 那么今天所有的",
+      "start_time": 140.48,
+      "end_time": 141.88,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 88,
+      "text": "一部包包起帽子外套的",
+      "start_time": 141.88,
+      "end_time": 143.72,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 89,
+      "text": "都给大家整理好了",
+      "start_time": 143.72,
+      "end_time": 144.88,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 90,
+      "text": "点击所下的安眠会上维评会搜",
+      "start_time": 144.88,
+      "end_time": 146.84,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 91,
+      "text": "张有才正的一件感同伴了",
+      "start_time": 146.84,
+      "end_time": 148.6,
+      "related_shot_ids": [
+        4
+      ]
+    },
+    {
+      "subtitle_id": 92,
+      "text": "拜拜",
+      "start_time": 148.6,
+      "end_time": 149.35999999999999,
+      "related_shot_ids": [
+        4
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "section_type": "hook",
+      "text": "今天就是花小钱薅大牌，在唯品会阿迪挖到宝的穿搭分享，购款直接送",
+      "style": "福利式",
+      "description": "开场直接抛出花小钱买大牌的重磅福利信息，精准戳中想要低价入手正品大牌服饰的用户需求，0-5秒快速抓住用户注意力，避免用户划走",
+      "start_time": 0.0,
+      "end_time": 8.4,
+      "related_shot_ids": [
+        0
+      ],
+      "related_subtitle_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "section_type": "selling_point",
+      "text": "大部分一两百元就能拿下，学生党打工人都可以直接放心冲，依次展示多款阿迪服饰鞋包配饰的版型设计、上身体验、适配场景，每款都和专柜原价做对比，唯品会单款最多能省大几百，所有商品都有官方品牌授权，支持退换，正品有保障",
+      "style": "优惠轰炸",
+      "description": "连续展示多款阿迪单品的穿着效果、适配场景，逐一对比专柜高价突出唯品会的超低折扣，连续报出多款产品的大额优惠，反复强化低价买大牌的核心利益点，同时打消用户怕买到假货的顾虑，快速激发用户购买欲",
+      "start_time": 8.4,
+      "end_time": 144.88,
+      "related_shot_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "related_subtitle_ids": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ]
+    },
+    {
+      "section_type": "cta",
+      "text": "点击下方链接上唯品会搜指定关键词，就能找到今天整理好的所有阿迪大牌好物",
+      "style": "引导点击",
+      "description": "直接引导用户点击下方链接跳转平台搜索对应关键词，降低用户的操作门槛，快速完成从种草到行动的转化",
+      "start_time": 144.88,
+      "end_time": 148.6,
+      "related_shot_ids": [
+        4
+      ],
+      "related_subtitle_ids": [
+        90,
+        91
+      ]
+    }
+  ]
+}

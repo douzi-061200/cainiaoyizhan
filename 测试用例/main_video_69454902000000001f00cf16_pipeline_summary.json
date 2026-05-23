@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "video_path": "测试用例/main_video_69454902000000001f00cf16.mp4",
+  "video_name": "main_video_69454902000000001f00cf16",
+  "output_dir": "sample_pipeline_results/main_video_69454902000000001f00cf16",
+  "outputs": {
+    "transcript": "sample_pipeline_results/main_video_69454902000000001f00cf16/main_video_69454902000000001f00cf16_transcript.json",
+    "structure": "sample_pipeline_results/main_video_69454902000000001f00cf16/main_video_69454902000000001f00cf16_structure.json",
+    "scene": "sample_pipeline_results/main_video_69454902000000001f00cf16/main_video_69454902000000001f00cf16_scene.json",
+    "final_dna": "sample_pipeline_results/main_video_69454902000000001f00cf16/main_video_69454902000000001f00cf16_final_complete_dna.json"
+  },
+  "metrics": {
+    "duration": 149.4,
+    "total_shots": 5,
+    "total_subtitles": 93,
+    "total_sections": 3,
+    "basic_video_style": "抖音竖屏带货"
+  }
+}
