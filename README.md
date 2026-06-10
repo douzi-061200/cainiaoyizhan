@@ -1,107 +1,62 @@
-# 🚀 快速开始指南
+# 电商爆款视频分镜生成工具
 
-## 环境要求
+> 作者：中山大学-菜鸟驿站 | 成员：贺璇、王灏鸣、吴羽涵
 
-### 1. 安装 FFmpeg（必需）
+## 项目简介
 
-```bash
-# Windows: 下载并安装 FFmpeg
-# https://ffmpeg.org/download.html#build-windows
+这是一款 **AI电商短视频分镜生成工具**。上传你喜欢的爆款视频 + 自己的产品视频，AI自动分析爆款视频的「套路」，结合你的产品生成专业的分镜脚本。
 
-# 验证安装
-ffmpeg -version
-```
+## 快速开始
 
-### 2. 配置火山方舟 API（必需）
+### Windows 用户（推荐）
 
-```bash
-# 设置环境变量
-export VOLCANO_ARK_API_KEY="your-api-key-here"
-export VOLCANO_ARK_MODEL="seed-llama-3-8b-instruct"
-```
+直接下载最新 [Releases](../../releases) 中的安装包，双击安装即可使用，无需配置任何环境。
 
-或在 `.env` 文件中配置：
+### 源码运行
 
 ```bash
-# backend/.env
-VOLCANO_ARK_API_KEY=your-api-key-here
-VOLCANO_ARK_MODEL=seed-llama-3-8b-instruct
-```
+# 1. 克隆仓库
+git clone https://github.com/douzi-061200/cainiaoyizhan.git
+cd cainiaoyizhan/windows
 
-### 3. 安装 Python 依赖
-
-```bash
-cd backend
+# 2. 安装依赖
 pip install -r requirements.txt
-```
 
-## 启动服务
-
-### 启动后端 API
-
-```bash
-cd backend
+# 3. 启动程序
 python main.py
 ```
 
-后端服务将运行在：`http://localhost:8000`
+## 功能特性
 
-### 启动前端界面
+- **智能结构分析**：自动识别爆款视频的Hook/卖点/CTA三段式结构
+- **视觉镜头分析**：基于帧差算法检测镜头切换，分析情绪和场景
+- **DNA融合**：自研细粒度双向关联算法，实现字幕-镜头多对多映射
+- **分镜脚本生成**：自动生成包含画面、口播、字幕、运镜的完整分镜脚本
+- **素材缺口分析**：智能检测素材不足并给出补全建议
+- **安全合规检查**：敏感词过滤、广告法合规、AIGC标注、未成年人保护
 
-```bash
-cd backend
-python frontend.py
-```
+## 项目文档
 
-前端界面将运行在：`http://localhost:7860`
+详细的技术文档、架构图、评分标准、使用说明请查看 [完整项目说明文档](./windows/README.md)
 
-## 使用流程
+## 技术栈
 
-### 1. 视频解析
-- 上传样例视频
-- 系统自动提取：时长、镜头数、分辨率等
+| 模块 | 技术 |
+|------|------|
+| 视频处理 | FFmpeg、Whisper |
+| 内容生成 | 豆包LLM API |
+| 界面框架 | Python Tkinter |
+| 打包工具 | PyInstaller + Inno Setup |
 
-### 2. 结构分析
-- 分析脚本结构（Hook-中段-CTA）
-- 分析节奏结构（镜头切换、高潮位置）
-- 分析包装结构（字幕、封面、转场）
-
-### 3. 新内容输入
-- 输入主题
-- 添加商品卖点
-- 上传素材
-
-### 4. 生成方案
-- 选择输出类型：脚本、分镜、时间线、包装建议
-- 生成完整的短视频制作方案
-
-## 项目结构
+## 目录结构
 
 ```
-backend/
-├── main.py              # FastAPI 后端
-├── frontend.py          # Gradio 前端
-├── models.py            # 数据模型
-├── ffmpeg_utils.py      # FFmpeg 工具
-├── volcano_api.py       # 火山方舟 API
-├── video_parser.py      # 视频解析
-├── structure_analyzer.py # 结构分析
-├── content_processor.py # 内容处理
-├── structure_migrator.py # 结构迁移
-└── requirements.txt     # 依赖清单
+├── windows/            # Windows版本源码和打包配置
+│   ├── main.py         # GUI主程序
+│   ├── build.spec      # PyInstaller打包配置
+│   ├── installer.iss   # Inno Setup安装脚本
+│   └── README.md       # 完整项目说明文档
+├── mac/                # Mac版本源码
+├── 项目说明文档.md      # 根目录项目说明
+└── .trae/              # 项目配置
 ```
-
-## 配置说明
-
-详细配置说明请查看：[docs/实现说明文档.md](docs/实现说明文档.md)
-
-## 注意事项
-
-1. ⚠️ 必须安装 FFmpeg
-2. ⚠️ 必须配置火山方舟 API 密钥
-3. 📦 自备测试视频素材
-4. 📝 生成的视频为制作指南，非直接生成视频
-
-## 技术支持
-
-如有问题，请查看 `docs/实现说明文档.md` 中的详细说明。

@@ -1,57 +1,42 @@
-# Python 文件
+# Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
+*.py[cod]
+*.egg-info/
+*.egg
 
-# 虚拟环境
-venv/
-.env
-.venv/
-.env.local
+# Build output
+windows/build/
+windows/dist/
+windows/installer_output/
+windows/installer/temp_build/
+mac-build.zip
 
-# 临时文件
-temp/
-*.tmp
-*.log
-
-# 数据库
-*.db
-*.sqlite
-
-# 编辑器文件
+# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
-*~
 
-# 操作系统文件
+# OS
 .DS_Store
 Thumbs.db
 
-# API 密钥（重要！）
-.env
-.env.*.local
+# Binary tools (too large for GitHub, users download separately)
+windows/bin/*.exe
+mac/bin_mac/*.exe
 
-# 视频素材（大文件建议用 Git LFS）
-*.mp4
-*.avi
-*.mov
-*.mkv
-*.flv
-
-# 音频文件
-*.wav
-*.mp3
-
-# 图片缓存
-*.thumb
-*.cache
-
-# Gradio 缓存
-gradio_cached/
-
-# FFmpeg 输出
+# Data
 output/
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Sensitive
+*.key
+.env
+settings.json
+
+# Temp
+temp/
+*.log
